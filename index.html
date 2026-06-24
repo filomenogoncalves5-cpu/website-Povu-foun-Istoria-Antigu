@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Istoria Timor-Leste</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --vermelho: #C0392B;
+      --preto: #1A1A1A;
+      --ouro: #D4A017;
+      --creme: #F9F5EE;
+      --cinza: #4A4A4A;
+      --linha: #E0D8CC;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--creme);
+      color: var(--preto);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(249,245,238,0.95);
+      border-bottom: 1px solid var(--linha);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--vermelho);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cinza);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--vermelho); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-texto {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 1.5rem;
+    }
+    .hero-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--preto);
+      margin-bottom: 1.5rem;
+    }
+    .hero-titulo span {
+      color: var(--vermelho);
+      display: block;
+    }
+    .hero-subtitulo {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--cinza);
+      max-width: 380px;
+      margin-bottom: 3rem;
+    }
+    .hero-ano {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ouro);
+      border-top: 1px solid var(--linha);
+      padding-top: 1.5rem;
+    }
+
+    .hero-visual {
+      background: var(--vermelho);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bandeira {
+      width: 320px;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.3));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-decoracao {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 200px; height: 200px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 50%;
+      transform: translate(50%, 50%);
+    }
+    .hero-decoracao2 {
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 180px; height: 180px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+    }
+
+    /* LINHA TEMPO */
+    .section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 1rem;
+    }
+    .section-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 4rem;
+      color: var(--preto);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--linha);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 0.4rem;
+      width: 9px; height: 9px;
+      background: var(--vermelho);
+      border-radius: 50%;
+      transform: translateX(-4px);
+    }
+    .timeline-ano {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ouro);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-titulo {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--preto);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--cinza);
+      max-width: 600px;
+    }
+
+    /* FACTOS */
+    .factos-bg {
+      background: var(--preto);
+      padding: 6rem 0;
+    }
+    .factos-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 4rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .facto {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .facto-numero {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--vermelho);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .facto-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* FIGURAS */
+    .figuras-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .figura-card {
+      padding: 2rem;
+      border: 1px solid var(--linha);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .figura-card:hover {
+      border-color: var(--vermelho);
+      transform: translateY(-4px);
+    }
+    .figura-icone {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .figura-nome {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 0.4rem;
+    }
+    .figura-papel {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 0.8rem;
+    }
+    .figura-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--cinza);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--preto);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer span { color: var(--vermelho); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 300px; }
+      .hero-bandeira { width: 200px; }
+      .section { padding: 4rem 1.5rem; }
+      .factos-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
+      .figuras-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">🇹🇱 Timor-Leste</div>
+    <ul class="nav-links">
+      <li><a href="#historia">Istória</a></li>
+      <li><a href="#factos">Factos</a></li>
+      <li><a href="#figuras">Figuras</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="hero-eyebrow">Povu Foun, Istória Antigu</p>
+      <h1 class="hero-titulo">
+        Istória
+        <span>Timor-Leste</span>
+      </h1>
+      <p class="hero-subtitulo">
+        Husi kolonia portugés to'o independénsia iha 2002 — Timor-Leste mak nasaun ki'ik ho korajen bo'ot, rezisténsia iha nia raan, no esperansa iha nia futuru.
+      </p>
+      <p class="hero-ano">Independénsia: 20 Maio 2002 · Nasaun foun liu iha Asia</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-decoracao2"></div>
+      <!-- SVG Bandeira Timor-Leste -->
+      <svg class="hero-bandeira" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background red -->
+        <rect width="600" height="300" fill="#DC241F"/>
+        <!-- Yellow triangle (wider) -->
+        <polygon points="0,0 0,300 280,150" fill="#FFC726"/>
+        <!-- Black triangle (narrower) -->
+        <polygon points="0,0 0,300 210,150" fill="#000000"/>
+        <!-- White star centered in black triangle area -->
+        <polygon points="75,115 82,138 107,138 87,153 95,176 75,161 55,176 63,153 43,138 68,138" fill="#FFFFFF"/>
+      </svg>
+      <div class="hero-decoracao"></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <div id="historia">
+    <div class="section">
+      <p class="section-label">Linña do Tempu</p>
+      <h2 class="section-titulo">Momentus Xave iha Istória</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-ano">~2000 BC</div>
+          <div class="timeline-titulo">Povu Melayu-Polynesia Mai</div>
+          <div class="timeline-desc">Povu primeiru mai husi Austronézia mai hela iha illa Timor, lori kultura, agrikultura, no língua sira ne'ebé forma sosiedade Timor nian.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1515</div>
+          <div class="timeline-titulo">Portugés Tama Timor</div>
+          <div class="timeline-desc">Portugés hahu troka ho Timor liuhusi sándalo. Iha 1702, Dili hetan naran kapital kolonia portugés nian. Kultura, relijiaun Katóliku, no língua portugés hahu influensia rai laran.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1942–1945</div>
+          <div class="timeline-titulo">Okupasaun Japón</div>
+          <div class="timeline-desc">Durante Segunda Guerra Mundial, Japón okupa Timor-Portugés. Timoroan sira sofrimentu boot — estimativa rejistu katak ema 40,000 to'o 70,000 mate durante período ne'e.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1974–1975</div>
+          <div class="timeline-titulo">Revolusaun Kravus no Independénsia Proklamada</div>
+          <div class="timeline-desc">Revolusaun Kravus iha Portugál leva ba dezkolonizasaun. Iha 28 Novembru 1975, Fretilin proklamar independénsia Repúblika Demokratika Timor-Leste — maibé dura loron 9 deit.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1975–1999</div>
+          <div class="timeline-titulo">Okupasaun Indonézia</div>
+          <div class="timeline-desc">Iha 7 Dezembru 1975, Indonesia invade Timor-Leste. Durante tinan 24, povu Timor nian reziste ho korajen. Komisaun CAVR estima katak ema 100,000 to'o 180,000 mate husi violénsia, hamlaha, no moras.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1991</div>
+          <div class="timeline-titulo">Masacre Santa Cruz</div>
+          <div class="timeline-desc">Iha 12 Novembru, tropa Indonézia ataka grupu manifestante sira iha sementério Santa Cruz, Dili. Mundus hare violénsia ne'e, no komunidade internasional hahu apoia povu Timor nian.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1996</div>
+          <div class="timeline-titulo">Prémiu Nobel da Paz</div>
+          <div class="timeline-desc">José Ramos-Horta Dom Carlos Filipe Ximenes Belo simu Prémiu Nobel da Paz — rekoñesimentu internasional ba luta di'ak no nonviolenta husi povu Timor nian.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">1999</div>
+          <div class="timeline-titulo">Referendu: Povu Hili Livre</div>
+          <div class="timeline-desc">Iha 30 Agostu, 78.5% povu Timor nian vota ba independénsia. Grupu pro-integrasaun halo destruisaun boot, maibé forsa internasional INTERFET mai mantein ksolok.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-ano">20 Maio 2002</div>
+          <div class="timeline-titulo">Independénsia Restauradu</div>
+          <div class="timeline-desc">Timor-Leste sai nasaun soberanu tomak. Xanana Gusmão sai Prezidente primeiru. Nasaun foun liu iha Asia hahu nia viajen soberania no dezenvolvimentu.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTOS -->
+  <div id="factos" class="factos-bg">
+    <div class="factos-grid">
+      <div class="facto">
+        <div class="facto-numero">1975</div>
+        <div class="facto-label">Proklamasaun independénsia dahuluk</div>
+      </div>
+      <div class="facto">
+        <div class="facto-numero">2002</div>
+        <div class="facto-label">Independénsia restauradu oficialmente</div>
+      </div>
+      <div class="facto">
+        <div class="facto-numero">30+</div>
+        <div class="facto-label">Língua no dialetu lokál</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIGURAS -->
+  <div id="figuras">
+    <div class="section">
+      <p class="section-label">Herói Nasional</p>
+      <h2 class="section-titulo">Figuras Xave Istória Nian</h2>
+      <div class="figuras-grid">
+
+        <div class="figura-card">
+          <div class="figura-icone">✊</div>
+          <div class="figura-nome">Xanana Gusmão</div>
+          <div class="figura-papel">Líder Rezisténsia & Prezidente</div>
+          <div class="figura-desc">Xefe másimu movimentu rezisténsia CNRT, prizioneiro polítiku, no sai Prezidente primeiru Timor-Leste nian. Simu Prémiu Nobel da Paz iha 1996.</div>
+        </div>
+
+        <div class="figura-card">
+          <div class="figura-icone">✝️</div>
+          <div class="figura-nome">Dom Carlos Belo</div>
+          <div class="figura-papel">Bispu & Nobel da Paz</div>
+          <div class="figura-desc">Bispu Dili nian ne'ebé uza lian Igreja atu defende direitu humanus povu Timor nian. Simu Prémiu Nobel da Paz hamutuk Ramos-Horta iha 1996.</div>
+        </div>
+
+        <div class="figura-card">
+          <div class="figura-icone">🕊️</div>
+          <div class="figura-nome">José Ramos-Horta</div>
+          <div class="figura-papel">Diplomata & Nobel da Paz</div>
+          <div class="figura-desc">Fó-lia internasional povu Timor nian iha mundu. Prémiu Nobel da Paz 1996, sai Primeiro-Ministru no Prezidente Timor-Leste nian.</div>
+        </div>
+
+        <div class="figura-card">
+          <div class="figura-icone">🌟</div>
+          <div class="figura-nome">Nicolau Lobato</div>
+          <div class="figura-papel">Presidente Fretilin & Mártir</div>
+          <div class="figura-desc">Primeiru-Ministru Timor-Leste depois proklamasaun 1975. Lideransa rezisténsia armada kontra Indonesia to'o nia lakon iha 1978.</div>
+        </div>
+
+        <div class="figura-card">
+          <div class="figura-icone">✍️</div>
+          <div class="figura-nome">Mari Alkatiri</div>
+          <div class="figura-papel">Primeiru-Ministru Dahuluk</div>
+          <div class="figura-desc">Sai Primeiru-Ministru dahuluk Timor-Leste nian iha 2002, orienta nasaun foun iha desafiu sira governasaun no ekonomia.</div>
+        </div>
+
+        <div class="figura-card">
+          <div class="figura-icone">💪</div>
+          <div class="figura-nome">Povu Maubere</div>
+          <div class="figura-papel">Laran Rezisténsia Nasional</div>
+          <div class="figura-desc">Povu ki'ik sira iha foho no rai laran ne'ebé suporta rezisténsia ho moris, ai-han, no segredu — sira mak laran no forsa istória Timor nian.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Kria ho <span>♥</span> kona-ba Timor-Leste · <span>Istória · Rezisténsia · Dignidade</span>
+  </footer>
+
+  <script>
+    // Scroll animation
+    const items = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visivel'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
